@@ -31,7 +31,7 @@
   var PLANETS = [
     {
       id: 'mercury', name: 'Mercury', kind: 'Planet',
-      dayLen: 58.646, aAU: 0.387, e: 0.206, period: 87.97, radius: 4.2,
+      aAU: 0.387, e: 0.206, period: 87.97, radius: 4.2,
       color: '#b8b0a4', light: '#ddd5c8', shade: '#4d4740',
       angle0: 0.8,
       stats: [['Diameter', '4,879 km'], ['Distance from Sun', '57.9 million km'], ['Day length', '58.6 Earth days'], ['Year length', '88 Earth days'], ['Moons', '0'], ['Temperature', '-173 to 427 °C']],
@@ -39,7 +39,7 @@
     },
     {
       id: 'venus', name: 'Venus', kind: 'Planet',
-      dayLen: -243.025, aAU: 0.723, e: 0.007, period: 224.7, radius: 6.6,
+      aAU: 0.723, e: 0.007, period: 224.7, radius: 6.6,
       color: '#e6c07a', light: '#ffe7b4', shade: '#7a5c22',
       angle0: 2.1,
       stats: [['Diameter', '12,104 km'], ['Distance from Sun', '108.2 million km'], ['Day length', '243 Earth days'], ['Year length', '224.7 Earth days'], ['Moons', '0'], ['Temperature', '464 °C average']],
@@ -47,7 +47,7 @@
     },
     {
       id: 'earth', name: 'Earth', kind: 'Planet',
-      dayLen: 0.99727, aAU: 1, e: 0.017, period: 365.25, radius: 7,
+      aAU: 1, e: 0.017, period: 365.25, radius: 7,
       color: '#5aa9e6', light: '#a8dcff', shade: '#123a5c',
       angle0: 4.4,
       stats: [['Diameter', '12,742 km'], ['Distance from Sun', '149.6 million km'], ['Day length', '24 hours'], ['Year length', '365.25 days'], ['Moons', '1'], ['Temperature', '-88 to 58 °C']],
@@ -55,7 +55,7 @@
     },
     {
       id: 'mars', name: 'Mars', kind: 'Planet',
-      dayLen: 1.02595, aAU: 1.524, e: 0.093, period: 687, radius: 5.4,
+      aAU: 1.524, e: 0.093, period: 687, radius: 5.4,
       color: '#d2683f', light: '#ff9f6d', shade: '#5c2415',
       angle0: 5.6,
       stats: [['Diameter', '6,779 km'], ['Distance from Sun', '227.9 million km'], ['Day length', '24.6 hours'], ['Year length', '687 Earth days'], ['Moons', '2'], ['Temperature', '-140 to 20 °C']],
@@ -63,7 +63,7 @@
     },
     {
       id: 'jupiter', name: 'Jupiter', kind: 'Gas giant',
-      dayLen: 0.41354, aAU: 5.203, e: 0.049, period: 4332.6, radius: 16,
+      aAU: 5.203, e: 0.049, period: 4332.6, radius: 16,
       color: '#d8b08c', light: '#f6dcc0', shade: '#6b4a31',
       angle0: 1.2, bands: true,
       stats: [['Diameter', '139,820 km'], ['Distance from Sun', '778.5 million km'], ['Day length', '9.9 hours'], ['Year length', '11.9 Earth years'], ['Moons', '95 known'], ['Temperature', '-145 °C']],
@@ -71,7 +71,7 @@
     },
     {
       id: 'saturn', name: 'Saturn', kind: 'Gas giant',
-      dayLen: 0.44401, aAU: 9.537, e: 0.056, period: 10759, radius: 14,
+      aAU: 9.537, e: 0.056, period: 10759, radius: 14,
       color: '#e3cf9a', light: '#fbeec5', shade: '#7b6634',
       angle0: 3.3, rings: true,
       stats: [['Diameter', '116,460 km'], ['Distance from Sun', '1.43 billion km'], ['Day length', '10.7 hours'], ['Year length', '29.5 Earth years'], ['Moons', '146 known'], ['Temperature', '-178 °C']],
@@ -79,7 +79,7 @@
     },
     {
       id: 'uranus', name: 'Uranus', kind: 'Ice giant',
-      dayLen: -0.71833, aAU: 19.19, e: 0.047, period: 30687, radius: 10,
+      aAU: 19.19, e: 0.047, period: 30687, radius: 10,
       color: '#8fd4dd', light: '#cdf3f8', shade: '#2f6a74',
       angle0: 0.2,
       stats: [['Diameter', '50,724 km'], ['Distance from Sun', '2.87 billion km'], ['Day length', '17.2 hours'], ['Year length', '84 Earth years'], ['Moons', '28 known'], ['Temperature', '-195 °C']],
@@ -87,7 +87,7 @@
     },
     {
       id: 'neptune', name: 'Neptune', kind: 'Ice giant',
-      dayLen: 0.67125, aAU: 30.07, e: 0.009, period: 60190, radius: 9.5,
+      aAU: 30.07, e: 0.009, period: 60190, radius: 9.5,
       color: '#4a6fe0', light: '#8aa6ff', shade: '#152a63',
       angle0: 2.7,
       stats: [['Diameter', '49,244 km'], ['Distance from Sun', '4.5 billion km'], ['Day length', '16.1 hours'], ['Year length', '164.8 Earth years'], ['Moons', '16 known'], ['Temperature', '-200 °C']],
@@ -410,64 +410,6 @@
 
   /* ---------------------------------------------------------------- info */
 
-  /* ------------------------------------------------------------- clocks */
-
-  var J2000 = Date.UTC(2000, 0, 1, 12, 0, 0);   // 1 Jan 2000, 12:00 UTC
-
-  function realDateText() {
-    var d = new Date();
-    return d.toLocaleDateString('en-GB', {
-      weekday: 'short', day: '2-digit', month: 'short', year: 'numeric', timeZone: 'Africa/Cairo'
-    }) + ' · ' + d.toLocaleTimeString('en-GB', {
-      hour: '2-digit', minute: '2-digit', timeZone: 'Africa/Cairo'
-    });
-  }
-
-  function planetDate(p) {
-    var daysSince = (Date.now() - J2000) / 86400000;
-    var years = daysSince / p.period;
-    var yearNumber = Math.floor(years) + 1;
-    var dayInYear = Math.floor((years - Math.floor(years)) * p.period) + 1;
-    var spins = Math.floor(Math.abs(daysSince) / Math.abs(p.dayLen));
-    return {
-      yearFloat: years,
-      yearNumber: yearNumber,
-      dayInYear: dayInYear,
-      yearDays: Math.round(p.period),
-      spins: spins
-    };
-  }
-
-  function paintNow() {
-    var label = document.getElementById('nowLabel');
-    var value = document.getElementById('nowValue');
-    var note = document.getElementById('nowNote');
-    if (!label || !value || !note) return;
-
-    var body = state.selected || SUN;
-
-    if (body.id === 'earth') {
-      label.textContent = 'Today on Earth';
-      value.textContent = realDateText();
-      note.textContent = 'One year = 365.25 days · one day = 24 hours';
-      return;
-    }
-
-    if (body.id === 'sun') {
-      label.textContent = 'Today on Earth';
-      value.textContent = realDateText();
-      note.textContent = 'The Sun turns once every 25 Earth days at its equator';
-      return;
-    }
-
-    var d = planetDate(body);
-    label.textContent = 'Now on ' + body.name;
-    value.textContent = d.yearFloat.toFixed(2) + ' ' + body.name + ' years since 1 Jan 2000';
-    note.textContent = 'One ' + body.name + ' year = ' + d.yearDays.toLocaleString('en-GB') +
-      ' Earth days · now in day ' + d.dayInYear + ' of that year · ' +
-      d.spins.toLocaleString('en-GB') + ' ' + body.name + ' days since 2000';
-  }
-
   function renderInfo(body) {
     var rows = body.stats.map(function (pair) {
       return '<li><span>' + pair[0] + '</span><strong>' + pair[1] + '</strong></li>';
@@ -479,14 +421,8 @@
         '<h2>' + body.name + '</h2>' +
         '<span class="info-kind">' + body.kind + '</span>' +
       '</div>' +
-      '<div class="info-now">' +
-        '<span class="info-now-label" id="nowLabel"></span>' +
-        '<strong class="info-now-value" id="nowValue"></strong>' +
-        '<span class="info-now-note" id="nowNote"></span>' +
-      '</div>' +
       '<p class="info-desc">' + body.desc + '</p>' +
       '<ul class="info-stats">' + rows + '</ul>';
-    paintNow();
   }
 
   function select(body) {
@@ -719,7 +655,6 @@
 
     resize();
     renderInfo(SUN);
-    window.setInterval(paintNow, 1000);
     setRateFromSlider(Number(speedEl.value));
     setPlaying(!reduceMotion);
     requestAnimationFrame(frame);
