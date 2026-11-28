@@ -156,7 +156,7 @@
   }
 
   function baseScale() {
-    return Math.min(state.w / 1250, state.h / 780);
+    return Math.min(state.w / 1120, state.h / 760);
   }
 
   function project(x, z) {
@@ -427,10 +427,13 @@
 
   function select(body) {
     state.selected = body;
+    var narrow = window.matchMedia('(max-width: 780px)').matches;
     if (body) {
       renderInfo(body);
       focusEl.value = body.id;
+      if (narrow) infoEl.classList.add('is-open');
     } else {
+      infoEl.classList.remove('is-open');
       state.selected = null;
       state.targetZoom = 1;
       state.targetPanX = 0;
