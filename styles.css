@@ -412,7 +412,10 @@ select:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
     width: auto;
     max-height: 46%;
     padding: 14px;
+    display: none;
   }
+
+  .info.is-open { display: block; }
 
   .hint { display: none; }
 
