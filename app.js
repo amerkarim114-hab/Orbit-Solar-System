@@ -6,7 +6,7 @@
   'use strict';
 
   var TAU = Math.PI * 2;
-  var TILT = 0.42;                       // vertical squash that gives the flat plane a 3D feel
+  var TILT = 0.45;                       // vertical squash that gives the flat plane a 3D feel
   var START = Date.UTC(2026, 10, 28);    // simulation begins 28 Nov 2026
   var DAY_MS = 86400000;
 
@@ -16,7 +16,7 @@
     id: 'sun',
     name: 'Sun',
     kind: 'Star',
-    radius: 24,
+    radius: 26,
     color: '#ffc46b',
     stats: [
       ['Diameter', '1,392,700 km'],
@@ -31,7 +31,7 @@
   var PLANETS = [
     {
       id: 'mercury', name: 'Mercury', kind: 'Planet',
-      aAU: 0.387, e: 0.206, period: 87.97, radius: 3.6,
+      aAU: 0.387, e: 0.206, period: 87.97, radius: 4.2,
       color: '#b8b0a4', light: '#ddd5c8', shade: '#4d4740',
       angle0: 0.8,
       stats: [['Diameter', '4,879 km'], ['Distance from Sun', '57.9 million km'], ['Day length', '58.6 Earth days'], ['Year length', '88 Earth days'], ['Moons', '0'], ['Temperature', '-173 to 427 °C']],
@@ -39,7 +39,7 @@
     },
     {
       id: 'venus', name: 'Venus', kind: 'Planet',
-      aAU: 0.723, e: 0.007, period: 224.7, radius: 6,
+      aAU: 0.723, e: 0.007, period: 224.7, radius: 6.6,
       color: '#e6c07a', light: '#ffe7b4', shade: '#7a5c22',
       angle0: 2.1,
       stats: [['Diameter', '12,104 km'], ['Distance from Sun', '108.2 million km'], ['Day length', '243 Earth days'], ['Year length', '224.7 Earth days'], ['Moons', '0'], ['Temperature', '464 °C average']],
@@ -47,7 +47,7 @@
     },
     {
       id: 'earth', name: 'Earth', kind: 'Planet',
-      aAU: 1, e: 0.017, period: 365.25, radius: 6.3,
+      aAU: 1, e: 0.017, period: 365.25, radius: 7,
       color: '#5aa9e6', light: '#a8dcff', shade: '#123a5c',
       angle0: 4.4,
       stats: [['Diameter', '12,742 km'], ['Distance from Sun', '149.6 million km'], ['Day length', '24 hours'], ['Year length', '365.25 days'], ['Moons', '1'], ['Temperature', '-88 to 58 °C']],
@@ -55,7 +55,7 @@
     },
     {
       id: 'mars', name: 'Mars', kind: 'Planet',
-      aAU: 1.524, e: 0.093, period: 687, radius: 4.8,
+      aAU: 1.524, e: 0.093, period: 687, radius: 5.4,
       color: '#d2683f', light: '#ff9f6d', shade: '#5c2415',
       angle0: 5.6,
       stats: [['Diameter', '6,779 km'], ['Distance from Sun', '227.9 million km'], ['Day length', '24.6 hours'], ['Year length', '687 Earth days'], ['Moons', '2'], ['Temperature', '-140 to 20 °C']],
@@ -63,7 +63,7 @@
     },
     {
       id: 'jupiter', name: 'Jupiter', kind: 'Gas giant',
-      aAU: 5.203, e: 0.049, period: 4332.6, radius: 14,
+      aAU: 5.203, e: 0.049, period: 4332.6, radius: 16,
       color: '#d8b08c', light: '#f6dcc0', shade: '#6b4a31',
       angle0: 1.2, bands: true,
       stats: [['Diameter', '139,820 km'], ['Distance from Sun', '778.5 million km'], ['Day length', '9.9 hours'], ['Year length', '11.9 Earth years'], ['Moons', '95 known'], ['Temperature', '-145 °C']],
@@ -71,7 +71,7 @@
     },
     {
       id: 'saturn', name: 'Saturn', kind: 'Gas giant',
-      aAU: 9.537, e: 0.056, period: 10759, radius: 12,
+      aAU: 9.537, e: 0.056, period: 10759, radius: 14,
       color: '#e3cf9a', light: '#fbeec5', shade: '#7b6634',
       angle0: 3.3, rings: true,
       stats: [['Diameter', '116,460 km'], ['Distance from Sun', '1.43 billion km'], ['Day length', '10.7 hours'], ['Year length', '29.5 Earth years'], ['Moons', '146 known'], ['Temperature', '-178 °C']],
@@ -79,7 +79,7 @@
     },
     {
       id: 'uranus', name: 'Uranus', kind: 'Ice giant',
-      aAU: 19.19, e: 0.047, period: 30687, radius: 9,
+      aAU: 19.19, e: 0.047, period: 30687, radius: 10,
       color: '#8fd4dd', light: '#cdf3f8', shade: '#2f6a74',
       angle0: 0.2,
       stats: [['Diameter', '50,724 km'], ['Distance from Sun', '2.87 billion km'], ['Day length', '17.2 hours'], ['Year length', '84 Earth years'], ['Moons', '28 known'], ['Temperature', '-195 °C']],
@@ -87,7 +87,7 @@
     },
     {
       id: 'neptune', name: 'Neptune', kind: 'Ice giant',
-      aAU: 30.07, e: 0.009, period: 60190, radius: 8.7,
+      aAU: 30.07, e: 0.009, period: 60190, radius: 9.5,
       color: '#4a6fe0', light: '#8aa6ff', shade: '#152a63',
       angle0: 2.7,
       stats: [['Diameter', '49,244 km'], ['Distance from Sun', '4.5 billion km'], ['Day length', '16.1 hours'], ['Year length', '164.8 Earth years'], ['Moons', '16 known'], ['Temperature', '-200 °C']],
@@ -324,15 +324,37 @@
     ctx.restore();
   }
 
-  function drawLabel(p, pos) {
+  function drawLabel(p, pos, placed) {
     var pt = project(pos.x, pos.z);
     var r = Math.max(2.4, p.radius * pt.s);
     var isSelected = state.selected && state.selected.id === p.id;
-    ctx.font = '11px "Inter", system-ui, sans-serif';
+    var text = p.name.toUpperCase();
+
+    ctx.font = '600 11px "Inter", system-ui, sans-serif';
+    var w = ctx.measureText(text).width;
+    var offsets = [r + 13, -(r + 13)];
+    var chosen = null;
+
+    for (var i = 0; i < offsets.length; i++) {
+      var box = { x: pt.x - w / 2 - 4, y: pt.y + offsets[i] - 8, w: w + 8, h: 16 };
+      var clash = false;
+      for (var j = 0; j < placed.length; j++) {
+        var o = placed[j];
+        if (box.x < o.x + o.w && box.x + box.w > o.x && box.y < o.y + o.h && box.y + box.h > o.y) {
+          clash = true;
+          break;
+        }
+      }
+      if (!clash) { chosen = { y: pt.y + offsets[i], box: box }; break; }
+    }
+
+    if (!chosen) return;
+    placed.push(chosen.box);
+
     ctx.textAlign = 'center';
     ctx.textBaseline = 'middle';
-    ctx.fillStyle = isSelected ? 'rgba(235, 246, 255, 0.95)' : 'rgba(178, 196, 219, 0.7)';
-    ctx.fillText(p.name.toUpperCase(), pt.x, pt.y + r + 13);
+    ctx.fillStyle = isSelected ? 'rgba(235, 246, 255, 0.95)' : 'rgba(178, 196, 219, 0.72)';
+    ctx.fillText(text, pt.x, chosen.y);
   }
 
   function draw(t) {
@@ -353,7 +375,8 @@
     for (var j = 0; j < bodies.length; j++) drawPlanet(bodies[j].p, bodies[j].pos);
 
     if (state.showLabels) {
-      for (var k = 0; k < bodies.length; k++) drawLabel(bodies[k].p, bodies[k].pos);
+      var placed = [];
+      for (var k = 0; k < bodies.length; k++) drawLabel(bodies[k].p, bodies[k].pos, placed);
     }
   }
 
