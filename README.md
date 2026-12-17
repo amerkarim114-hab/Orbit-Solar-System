@@ -1,3 +1,11 @@
+<!-- ak-author -->
+<p align="center">
+  <a href="https://eng-amer-karim.vercel.app"><img src="author.png" width="88" height="88" alt="Eng. Amer Karim"></a><br>
+  <a href="https://eng-amer-karim.vercel.app"><b>Eng. Amer Karim</b> — Senior 2027 · One Day or Day One</a>
+</p>
+
+---
+
 # Orbit — Solar System Explorer
 
 An interactive map of the solar system that runs entirely in the browser. The planets move at speeds taken from their real orbital periods, so Mercury races around the Sun while Neptune barely shifts. Click any planet to see its data and follow it through the year.
